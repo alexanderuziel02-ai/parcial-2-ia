@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plataforma Inteligente de Predicción | Alexander Toribio</title>
+
+<!-- =====================================================
+     PARTE 1: ESTILOS (CSS)
+     Solo cambian el aspecto: colores, tamaños y espacios.
+     ===================================================== -->
+<style>
+
+:root{font-family:system-ui,Segoe UI,Arial,sans-serif;color:#172a43;background:#eef4f9;font-synthesis:none;--blue:#1758b1;--navy:#102c50}
+*{box-sizing:border-box}body{margin:0}.contenedor{max-width:1100px;margin:auto;padding:32px 24px}header{background:linear-gradient(125deg,#102c50,#1758a1);color:white;border-radius:24px;padding:38px 36px;margin-bottom:26px;position:relative;overflow:hidden}header:after{content:'';position:absolute;right:-55px;top:-90px;width:290px;height:290px;border:45px solid #ffffff12;border-radius:50%;pointer-events:none}.eyebrow{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#bce1ff}h1{font-size:clamp(28px,4vw,46px);letter-spacing:-1.5px;line-height:1.12;margin:16px 0}header p{max-width:640px;line-height:1.65;color:#e0eeff}.autor{display:inline-block;border:1px solid #ffffff50;padding:8px 14px;border-radius:8px;font-size:14px}.pestanas{display:flex;gap:10px;margin:0 0 16px}.pestanas button{flex:1;text-align:left;padding:19px 20px;font-weight:700;font-size:16px;border:1px solid #d0deeb;border-radius:13px;background:white;color:#173653;cursor:pointer}.pestanas button small{display:block;font-weight:400;font-size:12px;margin-bottom:5px;opacity:.8}.pestanas button.activa{background:#1758b1;color:white;border-color:#1758b1}.tarjeta{background:white;border:1px solid #dbe5ee;border-radius:20px;padding:28px;box-shadow:0 10px 30px #163b5d0b;margin-bottom:22px}h2{font-size:26px;margin:0 0 8px;letter-spacing:-.6px}.intro{color:#52677d;line-height:1.6;margin:0 0 22px}.modos{display:flex;gap:8px;margin-bottom:18px}.modos button,.boton{border:1px solid #c9daeb;background:#edf5fc;color:#173653;padding:12px 18px;border-radius:9px;font-size:15px;font-weight:650;cursor:pointer}.modos button.activa,.boton{background:#1758b1;color:white;border-color:#1758b1}.boton{margin-top:18px}button:hover{filter:brightness(.95)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5ea5ed;outline-offset:3px}#bloque-subir{border:2px dashed #b8cde3;background:#f6faff;border-radius:12px;padding:28px 18px}input[type=file]{max-width:100%;font:inherit;color:#52677d}input::file-selector-button{background:white;border:1px solid #adc3dc;padding:10px 14px;border-radius:8px;color:#173653;cursor:pointer;margin-right:12px}video{width:100%;max-height:360px;background:#102030;border-radius:12px}#bloque-camara p{font-size:13px;color:#52677d}img{display:block;max-width:100%;max-height:380px;object-fit:contain;margin:22px auto 0;border-radius:12px}.campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 22px}label{display:block;font-size:14px;font-weight:650}select{display:block;width:100%;padding:12px;margin-top:7px;font:inherit;font-weight:400;color:#172a43;background:#f8fbff;border:1px solid #cbd9e6;border-radius:8px}.resultado{margin-top:22px;background:#eef6ff;border:1px solid #d2e5f8;padding:19px;border-radius:12px;font-size:18px;font-weight:700;overflow-wrap:anywhere}.resultado:empty{display:none}.resultado.error{background:#fff2f2;color:#9e2530;border-color:#f3c8c8}.barra-fila{display:flex;justify-content:space-between;font-size:14px;margin:14px 0 6px;gap:10px}.barra{height:10px;border-radius:20px;background:#dce8f4;overflow:hidden}.barra span{display:block;height:100%;background:#1758b1;border-radius:20px}.nota{font-size:13px;line-height:1.6;color:#52677d;margin:20px 0 0}.oculto{display:none!important}footer{border-top:1px solid #cbd9e6;padding:20px 0;color:#52677d;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}@media(max-width:640px){.contenedor{padding:16px 12px}header{padding:26px 20px}.tarjeta{padding:19px}.campos{grid-template-columns:1fr}.pestanas button{padding:12px;font-size:14px}.modos{flex-wrap:wrap}}
+</style>
+</head>
+
+<body>
+<div class="contenedor">
+
+  <header><div class="eyebrow">UTP · FISC · Parcial 02</div><h1>Plataforma Inteligente<br>de Predicción</h1><p>Explora dos aplicaciones de aprendizaje automático: reconocimiento de imágenes y adaptabilidad a la educación en línea.</p><div class="autor">Alexander Toribio · Universidad Tecnológica de Panamá</div></header>
+
+  <!-- =====================================================
+       PARTE 2: PESTAÑAS
+       Dos botones para cambiar entre los dos modelos.
+       ===================================================== -->
+  <div class="pestanas">
+    <button id="boton-perros" class="activa" onclick="mostrarPanel('perros')"><small>MODELO 01 · VISIÓN ARTIFICIAL</small>Perros y gatos</button>
+    <button id="boton-estudiante" onclick="mostrarPanel('estudiante')"><small>MODELO 02 · EDUCACIÓN</small>Adaptabilidad del estudiante</button>
+  </div>
+
+  <!-- =====================================================
+       PARTE 3: MODELO 1 - PERROS Y GATOS
+       El usuario elige una foto y la página muestra el resultado.
+       ===================================================== -->
+  <div id="panel-perros" class="tarjeta">
+    <h2>¿Perro o gato?</h2><p class="intro">Sube una fotografía o utiliza tu cámara para obtener una clasificación con el modelo de redes neuronales convolucionales.</p>
+
+    <!-- Dos botones para elegir cómo enviar la imagen -->
+    <div class="modos">
+      <button id="boton-subir" class="activa" onclick="elegirModo('subir')">Subir foto</button>
+      <button id="boton-camara" onclick="elegirModo('camara')">Usar cámara</button>
+    </div>
+
+    <!-- OPCIÓN A: subir una foto.
+         Selector de archivo: cuando se elige una foto se ejecuta analizarFoto() -->
+    <div id="bloque-subir">
+      <input type="file" id="foto" accept="image/*" onchange="analizarFoto()">
+    </div>
+
+    <!-- OPCIÓN B: usar la cámara.
+         El <video> muestra lo que ve la cámara en vivo. -->
+    <div id="bloque-camara" class="oculto">
+      <video id="video" autoplay playsinline muted></video>
+      <br>
+      <button class="boton" onclick="encenderCamara()">Activar cámara</button>
+      <button class="boton" onclick="tomarFoto()">Tomar foto y analizar</button>
+      <p>La cámara solo funciona si la página se abre con https o desde tu propio computador.</p>
+    </div>
+
+    <!-- Aquí se muestra la imagen que se analiza -->
+    <img id="vista-previa" class="oculto" alt="Imagen que se analiza">
+
+    <!-- Aquí se escribe el resultado -->
+    <div id="resultado-perros" class="resultado" aria-live="polite"></div><p class="nota">Modelo binario: solo distingue perros y gatos. La confianza estimada no garantiza que la clasificación sea correcta.</p>
+  </div>
+
+  <!-- =====================================================
+       PARTE 4: MODELO 2 - ADAPTABILIDAD DEL ESTUDIANTE
+       Un formulario con 13 preguntas. Cada select tiene un "name"
+       que coincide con el nombre de la columna del modelo.
+       Lo que se ve (texto) es en español; el "value" es lo que
+       entiende el modelo (no lo cambies).
+       ===================================================== -->
+  <div id="panel-estudiante" class="tarjeta oculto">
+    <h2>Adaptabilidad estudiantil</h2><p class="intro">Completa las 13 preguntas para estimar el nivel de adaptabilidad a las clases virtuales mediante un árbol de decisión.</p><div class="campos">
+
+    <label>Género
+      <select id="Gender">
+        <option value="Boy">Niño / hombre</option>
+        <option value="Girl">Niña / mujer</option>
+      </select>
+    </label>
+
+    <label>Rango de edad
+      <select id="Age">
+        <option value="1-5">1 a 5 años</option>
+        <option value="6-10">6 a 10 años</option>
+        <option value="11-15">11 a 15 años</option>
+        <option value="16-20">16 a 20 años</option>
+        <option value="21-25">21 a 25 años</option>
+        <option value="26-30">26 a 30 años</option>
+      </select>
+    </label>
+
+    <label>Nivel educativo
+      <select id="Education Level">
+        <option value="School">Escuela</option>
+        <option value="College">Colegio</option>
+        <option value="University">Universidad</option>
+      </select>
+    </label>
+
+    <label>Tipo de institución
+      <select id="Institution Type">
+        <option value="Government">Pública</option>
+        <option value="Non Government">Privada</option>
+      </select>
+    </label>
+
+    <label>Estudia informática
+      <select id="IT Student">
+        <option value="Yes">Sí</option>
+        <option value="No">No</option>
+      </select>
+    </label>
+
+    <label>Vive en la ciudad
+      <select id="Location">
+        <option value="Yes">Sí</option>
+        <option value="No">No</option>
+      </select>
+    </label>
+
+    <label>Cortes de electricidad
+      <select id="Load-shedding">
+        <option value="Low">Pocos</option>
+        <option value="High">Muchos</option>
+      </select>
+    </label>
+
+    <label>Situación económica
+      <select id="Financial Condition">
+        <option value="Poor">Baja</option>
+        <option value="Mid">Media</option>
+        <option value="Rich">Alta</option>
+      </select>
+    </label>
+
+    <label>Tipo de internet
+      <select id="Internet Type">
+        <option value="Wifi">Wi-Fi</option>
+        <option value="Mobile Data">Datos móviles</option>
+      </select>
+    </label>
+
+    <label>Tipo de red
+      <select id="Network Type">
+        <option value="2G">2G</option>
+        <option value="3G">3G</option>
+        <option value="4G">4G</option>
+      </select>
+    </label>
+
+    <label>Horas de clase al día
+      <select id="Class Duration">
+        <option value="0">Ninguna</option>
+        <option value="1-3">1 a 3 horas</option>
+        <option value="3-6">3 a 6 horas</option>
+      </select>
+    </label>
+
+    <label>La institución tiene plataforma virtual (LMS)
+      <select id="Self Lms">
+        <option value="Yes">Sí</option>
+        <option value="No">No</option>
+      </select>
+    </label>
+
+    <label>Dispositivo principal
+      <select id="Device">
+        <option value="Computer">Computadora</option>
+        <option value="Tab">Tableta</option>
+        <option value="Mobile">Celular</option>
+      </select>
+    </label>
+
+    </div>
+    <!-- Al pulsar este botón se ejecuta evaluarEstudiante() -->
+    <button class="boton" onclick="evaluarEstudiante()">Evaluar adaptabilidad</button>
+
+    <!-- Aquí se escribe el resultado -->
+    <div id="resultado-estudiante" class="resultado" aria-live="polite"></div><p class="nota">Demostración académica: utiliza datos ficticios. La predicción es orientativa y no determina el desempeño real de un estudiante.</p>
+  </div>
+
+<footer><span>Sistemas Inteligentes Aplicados a la Educación</span><span>Alexander Toribio · UTP · 2026</span></footer>
+</div>
+
+<!-- =====================================================
+     PARTE 5: PROGRAMA (JavaScript)
+     Aquí está la lógica: qué pasa cuando el usuario hace algo.
+     ===================================================== -->
+<script>
+
+// ---------------------------------------------------------
+// 5.1 DIRECCIÓN DEL SERVIDOR
+// Pega aquí el enlace que te dio ngrok en Colab (entre las comillas),
+// por ejemplo: "https://algo-raro.ngrok-free.dev"
+// IMPORTANTE: sin "/" al final.
+//
+// ¿CÓMO SABE ESTA PÁGINA A DÓNDE LLAMAR?
+// Esta página NO conoce Flask ni Colab. Solo conoce una dirección web:
+//
+//    https://tu-enlace.ngrok-free.dev/api/perros-gatos
+//    └──────────── SERVIDOR ─────────┘└──── RUTA ─────┘
+//
+//  - SERVIDOR: la dirección del "restaurante" (el enlace de ngrok).
+//  - RUTA: el "plato" que pedimos. Debe ser IGUAL a la ruta escrita
+//    en el cuaderno de Colab, en el @app.post('...') de cada función.
+//
+// El recorrido de un pedido es:
+//    esta página -> ngrok -> Flask (en Colab) -> modelo
+//    y la respuesta regresa por el mismo camino.
+//
+// Para que todo funcione, estas cosas deben coincidir en los dos archivos:
+//    Aquí (index.html)                    | En el cuaderno de Colab
+//    -------------------------------------|---------------------------------
+//    SERVIDOR + "/api/perros-gatos"       | @app.post('/api/perros-gatos')
+//    SERVIDOR + "/api/adaptabilidad"      | @app.post('/api/adaptabilidad')
+//    paquete.append("imagen", ...)        | request.files['imagen']
+//    method: "POST"                       | @app.post (post = enviar datos)
+//    nombres de las 13 preguntas          | lista COLUMNAS
+//
+// Si cambias uno de estos nombres en un archivo y no en el otro,
+// el servidor responde con un error porque no encuentra "ese plato".
+// ---------------------------------------------------------
+const SERVIDOR = "https://revivable-striking-dislodge.ngrok-free.dev";
+
+// Este encabezado evita que ngrok muestre una pantalla de aviso
+// que bloquearía las respuestas del servidor.
+const ENCABEZADO_NGROK = { "ngrok-skip-browser-warning": "true" };
+
+
+// ---------------------------------------------------------
+// 5.2 CAMBIAR DE PESTAÑA
+// Muestra un panel y oculta el otro.
+// ---------------------------------------------------------
+function mostrarPanel(nombre) {
+  // Ocultar los dos paneles y quitar el color a los dos botones
+  document.getElementById("panel-perros").classList.add("oculto");
+  document.getElementById("panel-estudiante").classList.add("oculto");
+  document.getElementById("boton-perros").classList.remove("activa");
+  document.getElementById("boton-estudiante").classList.remove("activa");
+
+  // Mostrar solo el panel elegido y marcar su botón
+  document.getElementById("panel-" + nombre).classList.remove("oculto");
+  document.getElementById("boton-" + nombre).classList.add("activa");
+
+  // Si salimos de la pestaña de perros y gatos, apagamos la cámara
+  apagarCamara();
+}
+
+
+// ---------------------------------------------------------
+// 5.3 MODELO 1: PERROS Y GATOS
+// Hay dos formas de obtener la imagen: subir una foto o usar la cámara.
+// Las dos terminan llamando a la misma función: enviarImagen()
+// ---------------------------------------------------------
+
+// ----- Elegir entre "Subir foto" y "Usar cámara" -----
+function elegirModo(modo) {
+  // Ocultar los dos bloques y quitar el color a los dos botones
+  document.getElementById("bloque-subir").classList.add("oculto");
+  document.getElementById("bloque-camara").classList.add("oculto");
+  document.getElementById("boton-subir").classList.remove("activa");
+  document.getElementById("boton-camara").classList.remove("activa");
+
+  // Mostrar solo el bloque elegido y marcar su botón
+  document.getElementById("bloque-" + modo).classList.remove("oculto");
+  document.getElementById("boton-" + modo).classList.add("activa");
+
+  // Si volvemos a "Subir foto", apagamos la cámara
+  if (modo === "subir") apagarCamara();
+}
+
+// ----- OPCIÓN A: subir una foto -----
+function analizarFoto() {
+  // Tomar el archivo que eligió el usuario
+  const archivo = document.getElementById("foto").files[0];
+  if (!archivo) return;   // si no eligió nada, no hacemos nada
+
+  enviarImagen(archivo);
+}
+
+// ----- OPCIÓN B: usar la cámara -----
+let flujoCamara = null;   // aquí se guarda la cámara mientras está encendida
+
+// Encender la cámara y mostrarla en el <video>
+async function encenderCamara() {
+  try {
+    flujoCamara = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+    document.getElementById("video").srcObject = flujoCamara;
+  } catch (error) {
+    // Pasa si el usuario niega el permiso o si la página no usa https
+    document.getElementById("resultado-perros").textContent = "No se pudo abrir la cámara. Permite el acceso en el navegador o usa la opción Subir foto.";
+  }
+}
+
+// Apagar la cámara (para que se apague la luz de la cámara)
+function apagarCamara() {
+  if (flujoCamara) {
+    flujoCamara.getTracks().forEach(pista => pista.stop());
+    flujoCamara = null;
+  }
+  document.getElementById("video").srcObject = null;
+}
+
+// Tomar una "captura" de lo que ve la cámara y analizarla
+function tomarFoto() {
+  const video = document.getElementById("video");
+  if (!flujoCamara) return;   // si la cámara no está encendida, no hacemos nada
+
+  // Paso 1: dibujar el cuadro actual del video en un canvas (un "lienzo")
+  const lienzo = document.createElement("canvas");
+  lienzo.width = video.videoWidth;
+  lienzo.height = video.videoHeight;
+  lienzo.getContext("2d").drawImage(video, 0, 0);
+
+  // Paso 2: convertir el lienzo en una imagen (JPG) y enviarla
+  lienzo.toBlob(imagen => enviarImagen(imagen), "image/jpeg", 0.9);
+}
+
+// ----- Enviar la imagen al servidor (la usan las dos opciones) -----
+async function enviarImagen(imagen) {
+  const cajaResultado = document.getElementById("resultado-perros");
+
+  // Paso 1: mostrar la imagen en pantalla
+  const vistaPrevia = document.getElementById("vista-previa");
+  vistaPrevia.src = URL.createObjectURL(imagen);
+  vistaPrevia.classList.remove("oculto");
+  cajaResultado.textContent = "Analizando...";
+
+  // Paso 2: preparar el paquete que se envía.
+  // La imagen va con la etiqueta "imagen": el servidor la busca con ese mismo
+  // nombre en el cuaderno (request.files['imagen']). Si no coinciden, no la encuentra.
+  const paquete = new FormData();
+  paquete.append("imagen", imagen, "foto.jpg");
+
+  try {
+    // Paso 3: enviar la imagen al servidor y esperar la respuesta.
+    // fetch(...) es la instrucción que "llama" al servidor.
+    //  - Dirección: SERVIDOR + ruta  (la ruta debe existir en Flask como
+    //    @app.post('/api/perros-gatos'))
+    //  - method "POST": estamos ENVIANDO datos (la imagen), no solo pidiendo información.
+    const respuesta = await fetch(SERVIDOR + "/api/perros-gatos", {
+      method: "POST",
+      body: paquete,
+      headers: ENCABEZADO_NGROK
+    });
+    // La respuesta del servidor llega en formato JSON. Sus nombres (etiqueta,
+    // confianza, prob_perro...) son los que escribe jsonify(...) en el cuaderno.
+    if (!respuesta.ok) throw new Error("Error del servidor: " + respuesta.status);
+    const datos = await respuesta.json();
+
+    // Paso 4: escribir el resultado
+    const animal = datos.etiqueta === "perro" ? "🐶 Perro" : "🐱 Gato";
+    const porcentaje = (datos.confianza * 100).toFixed(1);
+    cajaResultado.textContent = animal + " (" + porcentaje + " % de confianza)";
+    agregarBarra(cajaResultado, "Perro", datos.prob_perro);
+    agregarBarra(cajaResultado, "Gato", datos.prob_gato);
+    cajaResultado.classList.remove("error");
+
+  } catch (error) {
+    // Si algo falla (servidor apagado, enlace incorrecto...) avisamos
+    cajaResultado.textContent = "No se pudo conectar con el servidor. Revisa que Colab siga ejecutándose y que el enlace sea el actual.";
+    cajaResultado.classList.add("error");
+  }
+}
+
+
+// ---------------------------------------------------------
+// 5.4 MODELO 2: ADAPTABILIDAD DEL ESTUDIANTE
+// Pasos: leer las respuestas -> enviarlas al servidor -> mostrar la respuesta
+// ---------------------------------------------------------
+
+// Lista con los "id" de las 13 preguntas (los mismos que usa el modelo).
+// Deben ser IGUALES a los nombres de la lista COLUMNAS del cuaderno de Colab.
+const PREGUNTAS = [
+  "Gender", "Age", "Education Level", "Institution Type",
+  "IT Student", "Location", "Load-shedding", "Financial Condition",
+  "Internet Type", "Network Type", "Class Duration", "Self Lms", "Device"
+];
+
+// Traducción del resultado del modelo al español
+const NIVELES = { "High": "Alta", "Moderate": "Moderada", "Low": "Baja" };
+
+async function evaluarEstudiante() {
+  const cajaResultado = document.getElementById("resultado-estudiante");
+  cajaResultado.textContent = "Evaluando...";
+
+  // Paso 1: leer la respuesta elegida en cada pregunta
+  // y guardarla en un objeto, por ejemplo: { Gender: "Boy", Age: "26-30", ... }
+  const respuestas = {};
+  for (const pregunta of PREGUNTAS) {
+    respuestas[pregunta] = document.getElementById(pregunta).value;
+  }
+
+  try {
+    // Paso 2: enviar las respuestas al servidor en formato JSON.
+    // La ruta debe existir en Flask como @app.post('/api/adaptabilidad').
+    // En el cuaderno, request.get_json() recibe justo este paquete JSON.
+    const respuesta = await fetch(SERVIDOR + "/api/adaptabilidad", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...ENCABEZADO_NGROK },
+      body: JSON.stringify(respuestas)
+    });
+    // Los nombres que llegan (nivel, probabilidades...) son los que escribe
+    // jsonify(...) en la ruta /api/adaptabilidad del cuaderno.
+    if (!respuesta.ok) throw new Error("Error del servidor: " + respuesta.status);
+    const datos = await respuesta.json();
+
+    // Paso 3: escribir el nivel y la probabilidad de cada nivel
+    cajaResultado.textContent = "Adaptabilidad: " + NIVELES[datos.nivel];
+    for (const p of datos.probabilidades) {
+      agregarBarra(cajaResultado, NIVELES[p.nivel], p.prob);
+    }
+    cajaResultado.classList.remove("error");
+
+  } catch (error) {
+    cajaResultado.textContent = "No se pudo conectar con el servidor. Revisa que Colab siga ejecutándose y que el enlace sea el actual.";
+    cajaResultado.classList.add("error");
+  }
+}
+// Presentación gráfica de las probabilidades devueltas por Flask.
+function agregarBarra(contenedor, nombre, probabilidad) {
+  const valor = Math.max(0, Math.min(100, Number(probabilidad) * 100));
+  const fila = document.createElement('div'); fila.className = 'barra-fila';
+  const etiqueta = document.createElement('span'); etiqueta.textContent = nombre;
+  const porcentaje = document.createElement('span'); porcentaje.textContent = valor.toFixed(1) + ' %';
+  fila.append(etiqueta, porcentaje);
+  const barra = document.createElement('div'); barra.className = 'barra';
+  const relleno = document.createElement('span'); relleno.style.width = valor + '%';
+  barra.append(relleno); contenedor.append(fila, barra);
+}
+</script>
+</body>
+</html>
